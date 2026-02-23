@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PDF Quiz Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg"></div>
+
+  <main class="container">
+    <header class="topbar">
+      <div class="brand"></div>
+      <div class="chip" id="chipUser" style="display:none;"></div>
+    </header>
+
+
+    <section class="card" id="screenName">
+      <h1>Masukin nama</h1>
+
+      <div class="field">
+        <label for="nameInput">Nama</label>
+        <input id="nameInput" type="text" maxlength="30" />
+      </div>
+
+      <button class="btn primary" id="btnStart">Lanjut</button>
+    </section>
+
+    <section class="card hidden" id="screenSetup">
+      <h1 id="greeting"></h1>
+      <p class="muted">Upload PDF <b>atau foto</b> ya. Kalau materi kamu bentuk <b>foto/scan</b>, pakai field <b>Scan Gambar (OCR)</b> di bawah.</p>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="pdfInput">Upload PDF</label>
+          <input id="pdfInput" type="file" accept="application/pdf" />
+          <div class="hint" id="pdfStatus">Belum ada file.</div>
+        </div>
+
+        <div class="field">
+          <label for="imgInput">Scan Gambar (OCR)</label>
+          <input id="imgInput" type="file" accept="image/*" />
+          <div class="hint" id="imgStatus">Belum ada gambar.</div>
+        </div>
+
+        <div class="field">
+          <label for="numQuestions">Jumlah soal (maks 20)</label>
+          <input id="numQuestions" type="number" min="1" max="20" value="10" />
+          <div class="hint">Saran: 10–15 biar aman.</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <button class="btn" id="btnBackToName">Kembali</button>
+        <button class="btn primary" id="btnGenerate" disabled>Proses & Generate</button>
+      </div>
+
+      <div class="loader hidden" id="loader">
+        <div class="spinner"></div>
+        <div>
+          <div class="loaderTitle">Lagi proses PDF…</div>
+          <div class="muted small">Kalau PDF-nya tebel, bisa agak lama.</div>
+        </div>
+      </div>
+
+      <div class="alert hidden" id="alert"></div>
+    </section>
+
+    <!-- Screen C: Quiz -->
+    <section class="card hidden" id="screenQuiz">
+      <div class="quizHeader">
+        <h1>Quiz Dimulai!</h1>
+        <div class="muted" id="quizMeta"></div>
+      </div>
+
+      <form id="quizForm" class="quizList"></form>
+
+      <div class="row">
+        <button class="btn" id="btnBackToSetup">Kembali</button>
+        <button class="btn primary" id="btnFinish">Selesai</button>
+      </div>
+    </section>
+
+
+    <section class="card hidden" id="screenResult">
+      <h1>Hasil</h1>
+      <div class="scoreBox">
+        <div class="score" id="scoreText">0/0</div>
+        <div class="muted" id="scorePct">0%</div>
+      </div>
+
+      <h2>Review</h2>
+      <div id="reviewList" class="reviewList"></div>
+
+      <div class="row">
+        <button class="btn" id="btnRestart">Bikin quiz lagi</button>
+      </div>
+    </section>
+
+    <footer class="footer muted small">
+Maks 20 soal
+    </footer>
+  </main>
+
+  <script src="https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>
